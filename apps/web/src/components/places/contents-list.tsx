@@ -31,7 +31,7 @@ import { can } from '@kept/shared';
 import { plural } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import type { InfiniteData, UseInfiniteQueryResult } from '@tanstack/react-query';
-import { type ReactNode, useMemo, useRef, useState } from 'react';
+import { type ReactNode, useEffect, useMemo, useRef, useState } from 'react';
 import type { Page, PlaceNode, ThingListParams, ThingRow } from '@/api/inventory/types';
 import { useAllLocations } from '@/api/queries';
 import { ListExport } from '@/components/filters/list-export';
@@ -49,9 +49,17 @@ import { useLocationAccountId } from '@/components/things/pickers';
 import { SelectionBar } from '@/components/things/selection-bar';
 import { Button } from '@/components/ui/button';
 import { useFormat } from '@/lib/format';
+import { forgetListReturn, readListReturn } from '@/lib/list-return';
 import { SHEET, useMediaQuery } from '@/lib/media';
 import { useOnline } from '@/lib/online';
-import { NO_SELECTION, pickRow, type RowSelection } from '@/lib/selection';
+import {
+  forgetListSelection,
+  NO_SELECTION,
+  pickRow,
+  type RowSelection,
+  readListSelection,
+  writeListSelection,
+} from '@/lib/selection';
 import { firstOf, useListState } from '@/lib/url-state';
 import { useContentsQuery, usePlaceTree, useThingsQuery } from './api';
 import { useTypeName } from './labels';
@@ -208,12 +216,32 @@ export function ContentsList({ parent, canEdit, view, empty }: ContentsListProps
   const thingCount = `${fmt.num(things.length)}${query.hasNextPage ? '+' : ''}`;
 
   // ----- selection and moves -----
-  const [selecting, setSelecting] = useState(false);
+  const selectionKey = `${parent.kind}:${
+    parent.kind === 'location' ? parent.locationId : parent.id
+  }`;
+  const savedSelection = useMemo(() => {
+    const returning = readListReturn();
+    const here = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    return returning?.parent === here
+      ? readListSelection(selectionKey)
+      : { ...NO_SELECTION, selecting: false };
+  }, [selectionKey]);
+  useEffect(() => {
+    const here = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (readListReturn()?.parent === here) forgetListReturn();
+  }, []);
+  const [selecting, setSelecting] = useState(savedSelection.selecting);
   // A location's or place's places and things as tiles (1.1); selecting goes back to rows, where
   // the checkboxes are.
   const grid = (view ?? list.layout) === 'grid' && parent.kind !== 'container' && !selecting;
   const size = useTileSize(grid);
-  const [selection, setSelection] = useState<RowSelection>(NO_SELECTION);
+  const [selection, setSelection] = useState<RowSelection>({
+    ids: savedSelection.ids,
+    anchor: savedSelection.anchor,
+  });
+  useEffect(() => {
+    writeListSelection(selectionKey, selecting, selection);
+  }, [selectionKey, selecting, selection]);
   const [moving, setMoving] = useState<string[] | null>(null);
   // The things in the list's order: a Shift-click selects every one between it and the anchor.
   const orderKey = things.map((x) => x.id).join(',');
@@ -226,6 +254,7 @@ export function ContentsList({ parent, canEdit, view, empty }: ContentsListProps
   const shiftSpace = useRef(false);
   const pick = (id: string, shift: boolean) => setSelection((s) => pickRow(s, order, id, shift));
   const stopSelecting = () => {
+    forgetListSelection(selectionKey);
     setSelecting(false);
     setSelection(NO_SELECTION);
     setSettingField(false);

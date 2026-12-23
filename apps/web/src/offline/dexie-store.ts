@@ -227,6 +227,11 @@ export class DexieStore implements SyncStore {
     return rows.sort(comparePlaceSiblings);
   }
 
+  async containersOf(locationId: string) {
+    const base = await this.db.things.where('locationId').equals(locationId).toArray();
+    return (await this.overlaid(base)).filter((t) => t.isContainer && !t.deleted);
+  }
+
   async contentsOf(target: { placeId?: string; containerId?: string }) {
     const base =
       target.containerId !== undefined

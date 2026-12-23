@@ -7644,6 +7644,14 @@ msgstr "Xóa tất cả"
 msgid "Clear it for no due date."
 msgstr "Xóa để không có ngày đến hạn."
 
+#: src/components/labels/pending-prompt.tsx
+msgid "Clear list"
+msgstr "Xóa danh sách"
+
+#: src/components/labels/pending-prompt.tsx
+msgid "Clear pending labels?"
+msgstr "Xóa các nhãn đang chờ?"
+
 #: src/routes/_app/search.tsx
 msgid "Clear recent searches"
 msgstr "Xóa các tìm kiếm gần đây"
@@ -8532,6 +8540,10 @@ msgstr "Không thể kiểm tra tình trạng PDF"
 #: src/components/capture/reading-target.tsx
 msgid "Couldn't check which things have a meter"
 msgstr "Không thể kiểm tra đồ vật nào có đồng hồ"
+
+#: src/components/labels/pending-prompt.tsx
+msgid "Couldn't clear the list"
+msgstr "Không thể xóa danh sách"
 
 #: src/components/schedules/complete-sheet.tsx
 msgid "Couldn't complete it"
@@ -21712,6 +21724,10 @@ msgstr "Đã tạm dừng: ngân sách AI đã dùng hết."
 msgid "Pending invites"
 msgstr "Lời mời đang chờ"
 
+#: src/components/labels/pending-prompt.tsx
+msgid "Pending labels cleared"
+msgstr "Đã xóa các nhãn đang chờ"
+
 #: src/components/filters/registry.tsx
 #: src/components/notifications/settings/kinds.tsx
 #: src/components/registries/labels.ts
@@ -25071,6 +25087,10 @@ msgstr "Quét một nhãn"
 msgid "Scan a place or a box"
 msgstr "Quét một vị trí hoặc một hộp"
 
+#: src/components/places/move-picker.tsx
+msgid "Scan a QR code"
+msgstr "Quét mã QR"
+
 #: src/components/scan/claim-sheet.tsx
 #: src/components/scan/outcome-sheet.tsx
 msgid "Scan again"
@@ -25146,6 +25166,10 @@ msgstr "Quét nơi đồ vật sẽ đến tiếp theo"
 #: src/routes/_app/settings.location.$id.invite.tsx
 msgid "Scan with their phone"
 msgstr "Quét bằng điện thoại của họ"
+
+#: src/components/places/move-picker.tsx
+msgid "Scanned destination"
+msgstr "Điểm đến đã quét"
 
 #: src/components/hints/hint-copy.ts
 msgid "Scanning"
@@ -29915,6 +29939,10 @@ msgstr "Mục này cần một giá trị."
 msgid "This one is counted one by one: its quantity stays 1."
 msgstr "Đồ này được đếm từng cái một: số lượng của nó luôn là 1."
 
+#: src/components/labels/pending-prompt.tsx
+msgid "This only removes the reminder on this phone. It does not mark labels as printed."
+msgstr "Thao tác này chỉ xóa lời nhắc trên điện thoại này. Nó không đánh dấu nhãn là đã in."
+
 #: src/components/ops/backup-target-form.tsx
 #: src/routes/_app/admin.backups.tsx
 #: src/routes/_app/admin.tsx
@@ -31115,6 +31143,10 @@ msgstr "Không khớp ({0})"
 #: src/components/tray/tray.tsx
 msgid "Unnamed"
 msgstr "Không tên"
+
+#: src/components/capture/place-chip.tsx
+msgid "Unnamed container"
+msgstr "Vật chứa không tên"
 
 #: src/components/capture/shared-sheet.tsx
 msgid "Unnamed file"

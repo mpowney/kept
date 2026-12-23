@@ -7644,6 +7644,14 @@ msgstr "Clear all"
 msgid "Clear it for no due date."
 msgstr "Clear it for no due date."
 
+#: src/components/labels/pending-prompt.tsx
+msgid "Clear list"
+msgstr "Clear list"
+
+#: src/components/labels/pending-prompt.tsx
+msgid "Clear pending labels?"
+msgstr "Clear pending labels?"
+
 #: src/routes/_app/search.tsx
 msgid "Clear recent searches"
 msgstr "Clear recent searches"
@@ -8532,6 +8540,10 @@ msgstr "Couldn't check on the PDF"
 #: src/components/capture/reading-target.tsx
 msgid "Couldn't check which things have a meter"
 msgstr "Couldn't check which things have a meter"
+
+#: src/components/labels/pending-prompt.tsx
+msgid "Couldn't clear the list"
+msgstr "Couldn't clear the list"
 
 #: src/components/schedules/complete-sheet.tsx
 msgid "Couldn't complete it"
@@ -21712,6 +21724,10 @@ msgstr "Paused: the AI budget is used up."
 msgid "Pending invites"
 msgstr "Pending invites"
 
+#: src/components/labels/pending-prompt.tsx
+msgid "Pending labels cleared"
+msgstr "Pending labels cleared"
+
 #: src/components/filters/registry.tsx
 #: src/components/notifications/settings/kinds.tsx
 #: src/components/registries/labels.ts
@@ -25071,6 +25087,10 @@ msgstr "Scan a label"
 msgid "Scan a place or a box"
 msgstr "Scan a place or a box"
 
+#: src/components/places/move-picker.tsx
+msgid "Scan a QR code"
+msgstr "Scan a QR code"
+
 #: src/components/scan/claim-sheet.tsx
 #: src/components/scan/outcome-sheet.tsx
 msgid "Scan again"
@@ -25146,6 +25166,10 @@ msgstr "Scan where things go next"
 #: src/routes/_app/settings.location.$id.invite.tsx
 msgid "Scan with their phone"
 msgstr "Scan with their phone"
+
+#: src/components/places/move-picker.tsx
+msgid "Scanned destination"
+msgstr "Scanned destination"
 
 #: src/components/hints/hint-copy.ts
 msgid "Scanning"
@@ -29915,6 +29939,10 @@ msgstr "This needs a value."
 msgid "This one is counted one by one: its quantity stays 1."
 msgstr "This one is counted one by one: its quantity stays 1."
 
+#: src/components/labels/pending-prompt.tsx
+msgid "This only removes the reminder on this phone. It does not mark labels as printed."
+msgstr "This only removes the reminder on this phone. It does not mark labels as printed."
+
 #: src/components/ops/backup-target-form.tsx
 #: src/routes/_app/admin.backups.tsx
 #: src/routes/_app/admin.tsx
@@ -31115,6 +31143,10 @@ msgstr "Unmatched ({0})"
 #: src/components/tray/tray.tsx
 msgid "Unnamed"
 msgstr "Unnamed"
+
+#: src/components/capture/place-chip.tsx
+msgid "Unnamed container"
+msgstr "Unnamed container"
 
 #: src/components/capture/shared-sheet.tsx
 msgid "Unnamed file"

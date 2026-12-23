@@ -11,8 +11,10 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { LabelBatch } from '@/api/capture/types';
 import { INV_IDS } from '@/api/inventory/mock/fixtures';
 import { IDS, ownerScenario } from '@/api/mock/fixtures';
+import { clearPrintPending } from '@/components/labels/pending-prompt';
 import { resetPrintPlace } from '@/components/labels/print-place';
 import { FSI, PDI } from '@/lib/bidi';
+import type { Offline } from '@/offline/open';
 import { expectLogicalOnly } from '@/test/render';
 import { findHeading, pathOf, renderApp } from '../app';
 
@@ -51,6 +53,18 @@ afterEach(() => {
 const printPlace = () => screen.queryByRole('checkbox', { name: /Print the place/ });
 
 describe('the labels screen', () => {
+  it("clears this phone's pending-label reminder without a print request", async () => {
+    const setMeta = vi.fn(async () => {});
+    const refresh = vi.fn(async () => {});
+    const offline = {
+      store: { setMeta },
+      engine: { refresh },
+    } as unknown as Offline;
+    await clearPrintPending(offline);
+    expect(setMeta).toHaveBeenCalledWith('printPending', []);
+    expect(refresh).toHaveBeenCalledTimes(1);
+  });
+
   it('offers each location its unprinted labels and a blank sheet, and lists recent batches', async () => {
     await renderApp('/labels');
     expect(await findHeading('Labels')).toBeInTheDocument();

@@ -7644,6 +7644,14 @@ msgstr "Очистити все"
 msgid "Clear it for no due date."
 msgstr "Скиньте, щоб не вказувати строк."
 
+#: src/components/labels/pending-prompt.tsx
+msgid "Clear list"
+msgstr "Очистити список"
+
+#: src/components/labels/pending-prompt.tsx
+msgid "Clear pending labels?"
+msgstr "Очистити етикетки, що очікують?"
+
 #: src/routes/_app/search.tsx
 msgid "Clear recent searches"
 msgstr "Очистити недавні пошуки"
@@ -8532,6 +8540,10 @@ msgstr "Не вдалося перевірити стан PDF"
 #: src/components/capture/reading-target.tsx
 msgid "Couldn't check which things have a meter"
 msgstr "Не вдалося перевірити, які речі мають лічильник"
+
+#: src/components/labels/pending-prompt.tsx
+msgid "Couldn't clear the list"
+msgstr "Не вдалося очистити список"
 
 #: src/components/schedules/complete-sheet.tsx
 msgid "Couldn't complete it"
@@ -21712,6 +21724,10 @@ msgstr "Призупинено: бюджет ШІ вичерпано."
 msgid "Pending invites"
 msgstr "Очікувані запрошення"
 
+#: src/components/labels/pending-prompt.tsx
+msgid "Pending labels cleared"
+msgstr "Етикетки, що очікують, очищено"
+
 #: src/components/filters/registry.tsx
 #: src/components/notifications/settings/kinds.tsx
 #: src/components/registries/labels.ts
@@ -25071,6 +25087,10 @@ msgstr "Сканувати етикетку"
 msgid "Scan a place or a box"
 msgstr "Відсканувати місце або коробку"
 
+#: src/components/places/move-picker.tsx
+msgid "Scan a QR code"
+msgstr "Сканувати QR-код"
+
 #: src/components/scan/claim-sheet.tsx
 #: src/components/scan/outcome-sheet.tsx
 msgid "Scan again"
@@ -25146,6 +25166,10 @@ msgstr "Відсканувати, куди далі потраплять реч�
 #: src/routes/_app/settings.location.$id.invite.tsx
 msgid "Scan with their phone"
 msgstr "Сканують своїм телефоном"
+
+#: src/components/places/move-picker.tsx
+msgid "Scanned destination"
+msgstr "Проскановане місце призначення"
 
 #: src/components/hints/hint-copy.ts
 msgid "Scanning"
@@ -29915,6 +29939,10 @@ msgstr "Це потребує значення."
 msgid "This one is counted one by one: its quantity stays 1."
 msgstr "Ця річ лічиться поштучно: її кількість залишається 1."
 
+#: src/components/labels/pending-prompt.tsx
+msgid "This only removes the reminder on this phone. It does not mark labels as printed."
+msgstr "Це лише видаляє нагадування з цього телефона. Етикетки не позначаються як надруковані."
+
 #: src/components/ops/backup-target-form.tsx
 #: src/routes/_app/admin.backups.tsx
 #: src/routes/_app/admin.tsx
@@ -31115,6 +31143,10 @@ msgstr "Без збігу ({0})"
 #: src/components/tray/tray.tsx
 msgid "Unnamed"
 msgstr "Без назви"
+
+#: src/components/capture/place-chip.tsx
+msgid "Unnamed container"
+msgstr "Контейнер без назви"
 
 #: src/components/capture/shared-sheet.tsx
 msgid "Unnamed file"

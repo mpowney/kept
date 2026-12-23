@@ -130,6 +130,31 @@ afterEach(() => {
 const shutter = () => screen.findByRole('button', { name: /^Take photo/ });
 
 describe('the capture screen', () => {
+  it('starts in an explicitly chosen location instead of the last-used location', async () => {
+    await renderCapture({ locationId: CABIN });
+    expect(
+      await screen.findByRole('button', { name: /Capturing into Cabin › Unplaced/ }),
+    ).toBeInTheDocument();
+  });
+
+  it('starts in an explicitly chosen container instead of the last-used location', async () => {
+    await renderCapture({ into: INV_IDS.thing.box3 });
+    expect(
+      await screen.findByRole('button', { name: /Capturing into Home › Box 3/ }),
+    ).toBeInTheDocument();
+  });
+
+  it('offers containers as capture targets alongside places', async () => {
+    const { user } = await renderCapture();
+    const chip = await screen.findByRole('button', { name: /Capturing into Home › Unplaced/ });
+    await user.click(chip);
+    const sheet = await screen.findByRole('dialog', { name: 'Capture into' });
+    await user.click(within(sheet).getByRole('radio', { name: 'Box 3' }));
+    expect(
+      await screen.findByRole('button', { name: /Capturing into Home › Box 3/ }),
+    ).toBeInTheDocument();
+  });
+
   it('keeps the shutter off until the video shows its first frame, so no press is lost', async () => {
     vi.mocked(hasFrame).mockReturnValue(false);
     try {

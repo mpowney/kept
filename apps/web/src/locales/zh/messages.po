@@ -7644,6 +7644,14 @@ msgstr "全部清除"
 msgid "Clear it for no due date."
 msgstr "清空表示无到期日。"
 
+#: src/components/labels/pending-prompt.tsx
+msgid "Clear list"
+msgstr "清空列表"
+
+#: src/components/labels/pending-prompt.tsx
+msgid "Clear pending labels?"
+msgstr "清除待处理标签？"
+
 #: src/routes/_app/search.tsx
 msgid "Clear recent searches"
 msgstr "清除最近搜索"
@@ -8532,6 +8540,10 @@ msgstr "无法检查 PDF 状态"
 #: src/components/capture/reading-target.tsx
 msgid "Couldn't check which things have a meter"
 msgstr "无法检查哪些物品带有表计"
+
+#: src/components/labels/pending-prompt.tsx
+msgid "Couldn't clear the list"
+msgstr "无法清空列表"
 
 #: src/components/schedules/complete-sheet.tsx
 msgid "Couldn't complete it"
@@ -21712,6 +21724,10 @@ msgstr "已暂停：AI 预算已用完。"
 msgid "Pending invites"
 msgstr "待处理邀请"
 
+#: src/components/labels/pending-prompt.tsx
+msgid "Pending labels cleared"
+msgstr "已清除待处理标签"
+
 #: src/components/filters/registry.tsx
 #: src/components/notifications/settings/kinds.tsx
 #: src/components/registries/labels.ts
@@ -25071,6 +25087,10 @@ msgstr "扫描标签"
 msgid "Scan a place or a box"
 msgstr "扫描位置或箱子"
 
+#: src/components/places/move-picker.tsx
+msgid "Scan a QR code"
+msgstr "扫描二维码"
+
 #: src/components/scan/claim-sheet.tsx
 #: src/components/scan/outcome-sheet.tsx
 msgid "Scan again"
@@ -25146,6 +25166,10 @@ msgstr "接下来扫描物品去向"
 #: src/routes/_app/settings.location.$id.invite.tsx
 msgid "Scan with their phone"
 msgstr "用他们的手机扫码"
+
+#: src/components/places/move-picker.tsx
+msgid "Scanned destination"
+msgstr "已扫描的目标位置"
 
 #: src/components/hints/hint-copy.ts
 msgid "Scanning"
@@ -29915,6 +29939,10 @@ msgstr "此项需要填写内容。"
 msgid "This one is counted one by one: its quantity stays 1."
 msgstr "此物品按单件管理：数量始终保持为 1。"
 
+#: src/components/labels/pending-prompt.tsx
+msgid "This only removes the reminder on this phone. It does not mark labels as printed."
+msgstr "这只会删除此手机上的提醒，不会将标签标记为已打印。"
+
 #: src/components/ops/backup-target-form.tsx
 #: src/routes/_app/admin.backups.tsx
 #: src/routes/_app/admin.tsx
@@ -31115,6 +31143,10 @@ msgstr "未匹配（{0}）"
 #: src/components/tray/tray.tsx
 msgid "Unnamed"
 msgstr "未命名"
+
+#: src/components/capture/place-chip.tsx
+msgid "Unnamed container"
+msgstr "未命名容器"
 
 #: src/components/capture/shared-sheet.tsx
 msgid "Unnamed file"

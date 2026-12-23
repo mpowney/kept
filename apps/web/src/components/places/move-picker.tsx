@@ -15,14 +15,15 @@ import { normalize, stripPrefixes } from '@kept/shared';
 import { plural } from '@lingui/core/macro';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useMutation, useQuery } from '@tanstack/react-query';
-import { type ReactNode, useId, useMemo, useState } from 'react';
+import { type ReactNode, useId, useMemo, useRef, useState } from 'react';
 import { Radio, RadioGroup } from 'react-aria-components';
 import { inventoryApi } from '@/api/inventory/queries';
 import type { BoxNode, MovePreview, MoveTarget, PlaceNode } from '@/api/inventory/types';
 import { useAllLocations } from '@/api/queries';
 import { useOfferUndo } from '@/components/history/undo';
-import { SearchIcon } from '@/components/icons';
+import { QrIcon, SearchIcon } from '@/components/icons';
 import { LoadingRows, Notice, useErrorText } from '@/components/page';
+import { MoveScan } from '@/components/things/move-scan';
 import { TypeIcon } from '@/components/type-icon';
 import { Button } from '@/components/ui/button';
 import { DialogFooter } from '@/components/ui/dialog';
@@ -385,6 +386,12 @@ export function MoveThingsForm({
   const invalidate = useInvalidateBrowse();
   const offerUndo = useOfferUndo();
   const [to, setTo] = useState<PickedPlace | null>(null);
+  const [scanning, setScanning] = useState(false);
+  const scanButton = useRef<HTMLButtonElement>(null);
+  const locations = useAllLocations();
+  const writable = (locations.data ?? [])
+    .filter((location) => location.role !== 'viewer')
+    .map((location) => location.id);
   const move = useMutation({
     mutationFn: (target: PickedPlace) => inventoryApi.move({ thingIds, to: targetOfPick(target) }),
     onSuccess: async ({ auditEvents }, target) => {
@@ -425,6 +432,36 @@ export function MoveThingsForm({
         withBoxes={{ except: new Set(thingIds) }}
         {...(exclude ? { exclude } : {})}
       />
+      {thingIds.length > 1 ? (
+        <Button
+          ref={scanButton}
+          size="small"
+          variant="secondary"
+          className="justify-self-start"
+          onPress={() => setScanning((open) => !open)}
+        >
+          <QrIcon className="size-4" />
+          <Trans>Scan a QR code</Trans>
+        </Button>
+      ) : null}
+      {thingIds.length > 1 && scanning ? (
+        <MoveScan
+          chosen=""
+          writable={writable}
+          moving={thingIds}
+          onPick={(locationId, target, description) => {
+            setTo({
+              locationId,
+              placeId: 'placeId' in target ? target.placeId : (description?.placeId ?? ''),
+              name: description?.name || t`Scanned destination`,
+              ...('containerId' in target ? { containerId: target.containerId } : {}),
+            });
+            setScanning(false);
+            requestAnimationFrame(() => scanButton.current?.focus());
+          }}
+          onClose={() => setScanning(false)}
+        />
+      ) : null}
       {to && cross ? <CrossLocationWarning thingIds={thingIds} to={to} /> : null}
       {move.error ? <Notice tone="danger">{errorText(move.error)}</Notice> : null}
       <DialogFooter>

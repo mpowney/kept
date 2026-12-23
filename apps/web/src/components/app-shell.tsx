@@ -30,6 +30,7 @@ import type { LocationSummary } from '@/api/types';
 import { AssistantHost } from '@/assistant/host';
 import { setAssistantFloating, useAssistantUi } from '@/assistant/store';
 import { AppMark, BrandLockup } from '@/components/brand';
+import { useContextualCaptureSearch } from '@/components/capture/links';
 import { SoonBadge } from '@/components/coming-later';
 import { HintsProvider } from '@/components/hints/hints-provider';
 import { TourHostMount } from '@/components/hints/show-me';
@@ -751,6 +752,7 @@ const tab =
 function TabBar() {
   const { t } = useLingui();
   const inboxOn = useHasInbox();
+  const capture = useContextualCaptureSearch();
   return (
     <nav
       aria-label={t`Main`}
@@ -766,7 +768,7 @@ function TabBar() {
         <SearchIcon />
         <Trans>Search</Trans>
       </Link>
-      <Link to="/capture" className={cn(tab, 'justify-end pb-1.5')}>
+      <Link to="/capture" search={capture} className={cn(tab, 'justify-end pb-1.5')}>
         <span className="-mt-6 mb-0.5 grid size-[52px] place-items-center rounded-2xl bg-amber text-amber-ink shadow-[0_4px_14px_rgba(0,0,0,.18)] [&_svg]:size-[26px]">
           <CameraIcon strokeWidth="2" />
         </span>

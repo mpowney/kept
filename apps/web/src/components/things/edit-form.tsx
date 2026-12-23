@@ -30,6 +30,7 @@ import { TextField } from '@/components/ui/text-field';
 import { toast } from '@/components/ui/toast';
 import { numberLocale, usePrefs } from '@/lib/prefs';
 import { type Conflict, merge } from '@/lib/three-way';
+import { useVisibleBox } from '@/lib/visual-viewport';
 import { ConflictSheet, type Resolution } from './conflict-sheet';
 import { useThingCtx } from './context';
 import {
@@ -216,6 +217,7 @@ export function EditForm({ editor }: { editor: ThingEditor }) {
   const names = useFieldNames();
   const accountId = useLocationAccountId(location);
   const type = useTypeDetail(thing.type?.id ?? null);
+  const visible = useVisibleBox(true);
   const caps = type.data?.resolvedCapabilities ?? [];
   const session = editor.session;
   if (!session) return null;
@@ -349,7 +351,16 @@ export function EditForm({ editor }: { editor: ThingEditor }) {
         onChange={(x) => editor.change('notes', x)}
         {...(err('notes') ? { errorMessage: err('notes') as string } : {})}
       />
-      <div className="flex flex-wrap justify-end gap-2">
+      <div className="h-24 md:hidden" aria-hidden="true" />
+      <div
+        data-edit-actions=""
+        className="fixed inset-x-0 bottom-[calc(3.5rem+env(safe-area-inset-bottom))] z-40 flex flex-wrap justify-end gap-2 border-t border-line bg-surface px-3.5 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] shadow-[0_-8px_24px_rgba(15,14,13,0.08)] md:static md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+        style={
+          visible && visible.top + visible.height < window.innerHeight - 1
+            ? { bottom: `${window.innerHeight - visible.top - visible.height}px` }
+            : undefined
+        }
+      >
         <Button variant="secondary" onPress={editor.cancel} isDisabled={editor.saving}>
           <Trans>Cancel</Trans>
         </Button>

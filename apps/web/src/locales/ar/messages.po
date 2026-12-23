@@ -7644,6 +7644,14 @@ msgstr "مسح الكل"
 msgid "Clear it for no due date."
 msgstr "امسحه ليكون بلا موعد إرجاع."
 
+#: src/components/labels/pending-prompt.tsx
+msgid "Clear list"
+msgstr "مسح القائمة"
+
+#: src/components/labels/pending-prompt.tsx
+msgid "Clear pending labels?"
+msgstr "مسح الملصقات المعلّقة؟"
+
 #: src/routes/_app/search.tsx
 msgid "Clear recent searches"
 msgstr "مسح عمليات البحث الأخيرة"
@@ -8532,6 +8540,10 @@ msgstr "تعذّر التحقق من ملف PDF"
 #: src/components/capture/reading-target.tsx
 msgid "Couldn't check which things have a meter"
 msgstr "تعذّر التحقق من الأغراض التي لها عدّاد"
+
+#: src/components/labels/pending-prompt.tsx
+msgid "Couldn't clear the list"
+msgstr "تعذّر مسح القائمة"
 
 #: src/components/schedules/complete-sheet.tsx
 msgid "Couldn't complete it"
@@ -21712,6 +21724,10 @@ msgstr "متوقف: نفدت ميزانية الذكاء الاصطناعي."
 msgid "Pending invites"
 msgstr "الدعوات المعلّقة"
 
+#: src/components/labels/pending-prompt.tsx
+msgid "Pending labels cleared"
+msgstr "تم مسح الملصقات المعلّقة"
+
 #: src/components/filters/registry.tsx
 #: src/components/notifications/settings/kinds.tsx
 #: src/components/registries/labels.ts
@@ -25071,6 +25087,10 @@ msgstr "امسح ملصقًا"
 msgid "Scan a place or a box"
 msgstr "امسح مكانًا أو صندوقًا"
 
+#: src/components/places/move-picker.tsx
+msgid "Scan a QR code"
+msgstr "مسح رمز QR"
+
 #: src/components/scan/claim-sheet.tsx
 #: src/components/scan/outcome-sheet.tsx
 msgid "Scan again"
@@ -25146,6 +25166,10 @@ msgstr "امسح المكان الذي تذهب إليه الأشياء الآن
 #: src/routes/_app/settings.location.$id.invite.tsx
 msgid "Scan with their phone"
 msgstr "امسحه بهاتفهم"
+
+#: src/components/places/move-picker.tsx
+msgid "Scanned destination"
+msgstr "الوجهة الممسوحة"
 
 #: src/components/hints/hint-copy.ts
 msgid "Scanning"
@@ -29915,6 +29939,10 @@ msgstr "هذا يحتاج إلى قيمة."
 msgid "This one is counted one by one: its quantity stays 1."
 msgstr "هذا يُعدّ واحدًا واحدًا: تبقى كميته ١."
 
+#: src/components/labels/pending-prompt.tsx
+msgid "This only removes the reminder on this phone. It does not mark labels as printed."
+msgstr "يزيل هذا التذكير من هذا الهاتف فقط. لا يضع علامة على الملصقات بأنها مطبوعة."
+
 #: src/components/ops/backup-target-form.tsx
 #: src/routes/_app/admin.backups.tsx
 #: src/routes/_app/admin.tsx
@@ -31115,6 +31143,10 @@ msgstr "غير مطابق ({0})"
 #: src/components/tray/tray.tsx
 msgid "Unnamed"
 msgstr "بلا اسم"
+
+#: src/components/capture/place-chip.tsx
+msgid "Unnamed container"
+msgstr "حاوية بلا اسم"
 
 #: src/components/capture/shared-sheet.tsx
 msgid "Unnamed file"

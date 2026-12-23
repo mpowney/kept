@@ -110,6 +110,8 @@ export interface OfflineStore {
   cursor(): Promise<string | null>;
   locations(): Promise<SnapLocation[]>;
   placesOf(locationId: string): Promise<SnapPlace[]>;
+  /** Live containers in a location, for Capture's target picker. */
+  containersOf(locationId: string): Promise<SnapThing[]>;
   /** Direct contents of a place or a container, optimistic rows included. */
   contentsOf(target: { placeId?: string; containerId?: string }): Promise<SnapThing[]>;
   thing(id: string): Promise<SnapThing | undefined>;
@@ -293,6 +295,9 @@ export class MemoryStore implements OfflineStore {
     return [...this.places.values()]
       .filter((p) => p.locationId === locationId)
       .sort(comparePlaceSiblings);
+  }
+  async containersOf(locationId: string) {
+    return this.view().filter((t) => t.locationId === locationId && t.isContainer && !t.deleted);
   }
   async contentsOf(target: { placeId?: string; containerId?: string }) {
     return this.view().filter((t) =>

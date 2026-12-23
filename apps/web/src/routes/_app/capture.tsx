@@ -29,6 +29,7 @@ type CaptureSearch = {
   share?: ShareProblem;
   into?: string;
   place?: string;
+  location?: string;
   label?: string;
   mode?: 'room';
 };
@@ -41,12 +42,14 @@ export const Route = createFileRoute('/_app/capture')({
     const shared = str(s.shared);
     const into = str(s.into);
     const place = str(s.place);
+    const location = str(s.location);
     const label = str(s.label);
     return {
       ...(shared ? { shared } : {}),
       ...(PROBLEMS.includes(s.share as ShareProblem) ? { share: s.share as ShareProblem } : {}),
       ...(into ? { into } : {}),
       ...(place ? { place } : {}),
+      ...(location ? { location } : {}),
       ...(label ? { label } : {}),
       ...(s.mode === 'room' ? { mode: 'room' as const } : {}),
     };
@@ -56,7 +59,7 @@ export const Route = createFileRoute('/_app/capture')({
 
 function CapturePage() {
   const { t } = useLingui();
-  const { shared, share, into, place, label, mode } = Route.useSearch();
+  const { shared, share, into, place, location, label, mode } = Route.useSearch();
   const navigate = useNavigate();
   const router = useRouter();
   const me = useMe();
@@ -102,6 +105,7 @@ function CapturePage() {
       hiddenLocationId={me.data.personalHidden ? me.data.personalLocationId : null}
       {...(into ? { into } : {})}
       {...(place ? { placeId: place } : {})}
+      {...(location ? { locationId: location } : {})}
       {...(label ? { labelFor: label } : {})}
       {...(mode ? { startMode: mode } : {})}
       onExit={exit}
@@ -126,6 +130,7 @@ function CapturePage() {
                       search: {
                         ...(into ? { into } : {}),
                         ...(place ? { place } : {}),
+                        ...(location ? { location } : {}),
                         ...(label ? { label } : {}),
                         ...(mode ? { mode } : {}),
                       },

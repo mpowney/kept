@@ -7644,6 +7644,14 @@ msgstr "Alle entfernen"
 msgid "Clear it for no due date."
 msgstr "Leer lassen für kein Rückgabedatum."
 
+#: src/components/labels/pending-prompt.tsx
+msgid "Clear list"
+msgstr "Liste leeren"
+
+#: src/components/labels/pending-prompt.tsx
+msgid "Clear pending labels?"
+msgstr "Ausstehende Etiketten löschen?"
+
 #: src/routes/_app/search.tsx
 msgid "Clear recent searches"
 msgstr "Letzte Suchen löschen"
@@ -8532,6 +8540,10 @@ msgstr "Der Stand des PDFs konnte nicht abgefragt werden"
 #: src/components/capture/reading-target.tsx
 msgid "Couldn't check which things have a meter"
 msgstr "Konnte nicht prüfen, welche Gegenstände einen Zähler haben"
+
+#: src/components/labels/pending-prompt.tsx
+msgid "Couldn't clear the list"
+msgstr "Liste konnte nicht geleert werden"
 
 #: src/components/schedules/complete-sheet.tsx
 msgid "Couldn't complete it"
@@ -21712,6 +21724,10 @@ msgstr "Pausiert: Das KI-Budget ist aufgebraucht."
 msgid "Pending invites"
 msgstr "Offene Einladungen"
 
+#: src/components/labels/pending-prompt.tsx
+msgid "Pending labels cleared"
+msgstr "Ausstehende Etiketten gelöscht"
+
 #: src/components/filters/registry.tsx
 #: src/components/notifications/settings/kinds.tsx
 #: src/components/registries/labels.ts
@@ -25071,6 +25087,10 @@ msgstr "Etikett scannen"
 msgid "Scan a place or a box"
 msgstr "Scanne einen Ort oder eine Kiste"
 
+#: src/components/places/move-picker.tsx
+msgid "Scan a QR code"
+msgstr "QR-Code scannen"
+
 #: src/components/scan/claim-sheet.tsx
 #: src/components/scan/outcome-sheet.tsx
 msgid "Scan again"
@@ -25146,6 +25166,10 @@ msgstr "Scanne, wohin die Gegenstände jetzt kommen"
 #: src/routes/_app/settings.location.$id.invite.tsx
 msgid "Scan with their phone"
 msgstr "Mit ihrem Telefon scannen"
+
+#: src/components/places/move-picker.tsx
+msgid "Scanned destination"
+msgstr "Gescanntes Ziel"
 
 #: src/components/hints/hint-copy.ts
 msgid "Scanning"
@@ -29915,6 +29939,10 @@ msgstr "Hier fehlt ein Wert."
 msgid "This one is counted one by one: its quantity stays 1."
 msgstr "Dieses wird einzeln gezählt: seine Menge bleibt 1."
 
+#: src/components/labels/pending-prompt.tsx
+msgid "This only removes the reminder on this phone. It does not mark labels as printed."
+msgstr "Dies entfernt nur die Erinnerung auf diesem Smartphone. Die Etiketten werden dadurch nicht als gedruckt markiert."
+
 #: src/components/ops/backup-target-form.tsx
 #: src/routes/_app/admin.backups.tsx
 #: src/routes/_app/admin.tsx
@@ -31115,6 +31143,10 @@ msgstr "Nicht zugeordnet ({0})"
 #: src/components/tray/tray.tsx
 msgid "Unnamed"
 msgstr "Unbenannt"
+
+#: src/components/capture/place-chip.tsx
+msgid "Unnamed container"
+msgstr "Unbenannter Behälter"
 
 #: src/components/capture/shared-sheet.tsx
 msgid "Unnamed file"

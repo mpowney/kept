@@ -7644,6 +7644,14 @@ msgstr "Tout effacer"
 msgid "Clear it for no due date."
 msgstr "Effacez-la pour ne pas fixer de date de retour."
 
+#: src/components/labels/pending-prompt.tsx
+msgid "Clear list"
+msgstr "Vider la liste"
+
+#: src/components/labels/pending-prompt.tsx
+msgid "Clear pending labels?"
+msgstr "Effacer les étiquettes en attente ?"
+
 #: src/routes/_app/search.tsx
 msgid "Clear recent searches"
 msgstr "Effacer les recherches récentes"
@@ -8532,6 +8540,10 @@ msgstr "Impossible de vérifier où en est le PDF"
 #: src/components/capture/reading-target.tsx
 msgid "Couldn't check which things have a meter"
 msgstr "Impossible de vérifier quels objets ont un compteur"
+
+#: src/components/labels/pending-prompt.tsx
+msgid "Couldn't clear the list"
+msgstr "Impossible de vider la liste"
 
 #: src/components/schedules/complete-sheet.tsx
 msgid "Couldn't complete it"
@@ -21712,6 +21724,10 @@ msgstr "En pause : le budget IA est épuisé."
 msgid "Pending invites"
 msgstr "Invitations en attente"
 
+#: src/components/labels/pending-prompt.tsx
+msgid "Pending labels cleared"
+msgstr "Étiquettes en attente effacées"
+
 #: src/components/filters/registry.tsx
 #: src/components/notifications/settings/kinds.tsx
 #: src/components/registries/labels.ts
@@ -25071,6 +25087,10 @@ msgstr "Scannez une étiquette"
 msgid "Scan a place or a box"
 msgstr "Scannez un emplacement ou une boîte"
 
+#: src/components/places/move-picker.tsx
+msgid "Scan a QR code"
+msgstr "Scanner un code QR"
+
 #: src/components/scan/claim-sheet.tsx
 #: src/components/scan/outcome-sheet.tsx
 msgid "Scan again"
@@ -25146,6 +25166,10 @@ msgstr "Scannez où vont les objets maintenant"
 #: src/routes/_app/settings.location.$id.invite.tsx
 msgid "Scan with their phone"
 msgstr "À scanner avec son téléphone"
+
+#: src/components/places/move-picker.tsx
+msgid "Scanned destination"
+msgstr "Destination scannée"
 
 #: src/components/hints/hint-copy.ts
 msgid "Scanning"
@@ -29915,6 +29939,10 @@ msgstr "Une valeur est requise."
 msgid "This one is counted one by one: its quantity stays 1."
 msgstr "Celui-ci se compte un par un : sa quantité reste 1."
 
+#: src/components/labels/pending-prompt.tsx
+msgid "This only removes the reminder on this phone. It does not mark labels as printed."
+msgstr "Cela supprime uniquement le rappel sur ce téléphone. Cela ne marque pas les étiquettes comme imprimées."
+
 #: src/components/ops/backup-target-form.tsx
 #: src/routes/_app/admin.backups.tsx
 #: src/routes/_app/admin.tsx
@@ -31115,6 +31143,10 @@ msgstr "Non reconnus ({0})"
 #: src/components/tray/tray.tsx
 msgid "Unnamed"
 msgstr "Sans nom"
+
+#: src/components/capture/place-chip.tsx
+msgid "Unnamed container"
+msgstr "Contenant sans nom"
 
 #: src/components/capture/shared-sheet.tsx
 msgid "Unnamed file"

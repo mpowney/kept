@@ -6,7 +6,7 @@
  * it works offline; and the "Suggest where I am" switch (D153), which asks for the position only
  * when turned on.
  */
-import type { SnapLocation, SnapPlace } from '@kept/shared';
+import type { SnapLocation, SnapPlace, SnapThing } from '@kept/shared';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useId, useState } from 'react';
 import { Button, Radio, RadioGroup } from 'react-aria-components';
@@ -104,6 +104,7 @@ export function PlaceSheet({
   onClose,
   locations,
   placesOf,
+  containersOf,
   value,
   onPick,
   suggest,
@@ -113,8 +114,9 @@ export function PlaceSheet({
   onClose: () => void;
   locations: readonly SnapLocation[];
   placesOf: (locationId: string) => readonly SnapPlace[];
+  containersOf: (locationId: string) => readonly SnapThing[];
   value: ChipTarget;
-  onPick: (locationId: string, placeId: string) => void;
+  onPick: (locationId: string, target: { placeId: string } | { container: SnapThing }) => void;
   suggest: SuggestState;
   onSuggest: (on: boolean) => void;
 }) {
@@ -123,7 +125,7 @@ export function PlaceSheet({
   const locationName = useLocationName();
   const searchId = useId();
   const [q, setQ] = useState('');
-  const current = value.containerId ? null : value.placeId;
+  const current = value.containerId ? `container:${value.containerId}` : value.placeId;
   const suggestNote =
     suggest === 'finding'
       ? t`Finding where you are…`
@@ -171,8 +173,15 @@ export function PlaceSheet({
           aria-label={t`Places`}
           value={current}
           onChange={(v) => {
-            const loc = locations.find((l) => placesOf(l.id).some((p) => p.id === v));
-            if (loc) onPick(loc.id, v);
+            if (v.startsWith('container:')) {
+              const id = v.slice('container:'.length);
+              const loc = locations.find((l) => containersOf(l.id).some((c) => c.id === id));
+              const container = loc ? containersOf(loc.id).find((c) => c.id === id) : undefined;
+              if (loc && container) onPick(loc.id, { container });
+            } else {
+              const loc = locations.find((l) => placesOf(l.id).some((p) => p.id === v));
+              if (loc) onPick(loc.id, { placeId: v });
+            }
           }}
           className="grid gap-3"
         >
@@ -180,7 +189,10 @@ export function PlaceSheet({
             const rows = flattenPlaces(placesOf(loc.id)).filter(
               (r) => !q || placeMatches(placeName(r.place), q),
             );
-            if (!rows.length) return null;
+            const containers = containersOf(loc.id).filter(
+              (container) => !q || placeMatches(container.name ?? '', q),
+            );
+            if (!rows.length && !containers.length) return null;
             return (
               <div key={loc.id} className="grid gap-1">
                 <div className="px-1 font-semibold text-[12.5px] text-ink-3 uppercase tracking-[0.06em]">
@@ -196,6 +208,17 @@ export function PlaceSheet({
                     >
                       <bdi className="min-w-0 flex-1 [overflow-wrap:anywhere]">
                         {placeName(place)}
+                      </bdi>
+                    </Radio>
+                  ))}
+                  {containers.map((container) => (
+                    <Radio
+                      key={container.id}
+                      value={`container:${container.id}`}
+                      className="flex min-h-11 cursor-pointer items-center gap-2 border-line py-2 px-3.5 text-[15px] text-ink outline-none not-first:border-t data-focus-visible:outline-2 data-focus-visible:-outline-offset-2 data-focus-visible:outline-info data-hovered:bg-sunken data-selected:bg-sunken data-selected:font-semibold"
+                    >
+                      <bdi className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+                        {container.name ?? t`Unnamed container`}
                       </bdi>
                     </Radio>
                   ))}

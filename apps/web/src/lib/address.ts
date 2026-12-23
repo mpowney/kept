@@ -85,7 +85,7 @@ export function knownAddress(qc: QueryClient, kind: AddressKind, param: string):
 }
 
 /** The id a route parameter (a UUID or a short ID) names; see the header. */
-export function useAddress(kind: AddressKind, param: string): Address {
+export function useAddress(kind: AddressKind, param: string, enabled = true): Address {
   const uuid = isUuid(param);
   const code = uuid ? '' : normaliseInputCode(param);
   const query = useQuery({
@@ -96,7 +96,7 @@ export function useAddress(kind: AddressKind, param: string): Address {
       if (!id) throw notFound();
       return id;
     },
-    enabled: !uuid,
+    enabled: enabled && !uuid,
     initialData: () => (uuid ? undefined : known.get(keyOf(kind, code))),
     staleTime: Number.POSITIVE_INFINITY,
     retry: false,
@@ -104,6 +104,7 @@ export function useAddress(kind: AddressKind, param: string): Address {
     // a row tapped offline on "Loading" for good.
     networkMode: 'always',
   });
+  if (!enabled) return { status: 'pending' };
   if (uuid) return { status: 'ready', id: param.toLowerCase() };
   if (query.data) return { status: 'ready', id: query.data };
   if (query.isError)

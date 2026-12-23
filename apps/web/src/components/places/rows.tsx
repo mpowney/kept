@@ -16,6 +16,7 @@ import { TagChips } from '@/components/tags/chip';
 import { TypeIcon } from '@/components/type-icon';
 import { addressOf } from '@/lib/address';
 import { sep, useFormat } from '@/lib/format';
+import { rememberListReturn } from '@/lib/list-return';
 import { cn } from '@/lib/utils';
 import { placeIcon, usePlaceName, useTypeName } from './labels';
 import { TemplateMark } from './template-picture';
@@ -56,7 +57,12 @@ export function PlaceRowView({ place, trailing }: { place: PlaceNode; trailing?:
   const nameOf = usePlaceName();
   return (
     <div className="flex items-center">
-      <Link to="/p/$id" params={{ id: addressOf(place) }} className={rowLink}>
+      <Link
+        to="/p/$id"
+        params={{ id: addressOf(place) }}
+        className={rowLink}
+        onClick={() => rememberListReturn(`/p/${addressOf(place)}`)}
+      >
         <Tile className="relative">
           {place.thumbUrl ? (
             <img src={place.thumbUrl} alt="" className="size-full object-cover" />
@@ -114,6 +120,7 @@ export function PlaceTile({ place, size = 'medium' }: { place: PlaceNode; size?:
     <Link
       to="/p/$id"
       params={{ id: addressOf(place) }}
+      onClick={() => rememberListReturn(`/p/${addressOf(place)}`)}
       data-tile-size={size}
       className={cn(tileLink, tileGap[size])}
     >
@@ -208,7 +215,12 @@ export function ThingRowView({
   return (
     <div className="flex items-center">
       {leading}
-      <Link to="/t/$id" params={{ id: addressOf(thing) }} className={rowLink}>
+      <Link
+        to="/t/$id"
+        params={{ id: addressOf(thing) }}
+        className={rowLink}
+        onClick={() => rememberListReturn(`/t/${addressOf(thing)}`)}
+      >
         <Tile>
           {thing.thumbUrl ? (
             <img src={thing.thumbUrl} alt="" className="size-full object-cover" />
@@ -270,6 +282,7 @@ export function PhotoTile({
     <Link
       to="/t/$id"
       params={{ id: addressOf(thing) }}
+      onClick={() => rememberListReturn(`/t/${addressOf(thing)}`)}
       data-tile-size={size}
       className={cn(tileLink, tileGap[size])}
     >

@@ -173,6 +173,20 @@ describe('pickFromScan', () => {
       ),
     ).toEqual({ ok: true, locationId: 'home', target: { containerId: 'box' } });
   });
+  it('refuses a container selected for the same bulk move or inside one of those containers', () => {
+    expect(
+      pickFromScan(
+        { kind: 'thing', id: 'box', locationId: 'home', isContainer: true, within: [] },
+        { ...base, moving: ['tv', 'box'] },
+      ),
+    ).toMatchObject({ why: 'itself' });
+    expect(
+      pickFromScan(
+        { kind: 'thing', id: 'inner', locationId: 'home', isContainer: true, within: ['box'] },
+        { ...base, moving: ['tv', 'box'] },
+      ),
+    ).toMatchObject({ why: 'itself' });
+  });
   it('says why for anything else', () => {
     const thing = { kind: 'thing' as const, locationId: 'home', within: [] as string[] };
     expect(pickFromScan({ ...thing, id: 'phone', isContainer: false }, base)).toMatchObject({

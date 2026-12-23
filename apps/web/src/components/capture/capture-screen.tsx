@@ -112,6 +112,8 @@ export type CaptureScreenProps = {
   into?: string;
   /** A place to capture into (`?place=`, "Capture here"). */
   placeId?: string;
+  /** A location to capture into (`?location=`). */
+  locationId?: string;
   /**
    * `?label=<thing id>` (T22's "read its registration card"): start in LABEL mode, and
    * every LABEL shot goes on that thing (`attachToThingId`), in its location, where the server
@@ -190,6 +192,7 @@ export function CaptureScreen({
   hiddenLocationId = null,
   into,
   placeId,
+  locationId,
   labelFor,
   startMode,
   onExit,
@@ -218,13 +221,18 @@ export function CaptureScreen({
   const [world, setWorld] = useState<{
     locations: SnapLocation[];
     places: Record<string, SnapPlace[]>;
+    containers: Record<string, SnapThing[]>;
     asOf: string | null;
   } | null>(null);
   const load = useCallback(async () => {
     const all = writable(await store.locations());
     const places: Record<string, SnapPlace[]> = {};
-    for (const l of all) places[l.id] = (await store.placesOf(l.id)).filter((p) => !p.deleted);
-    setWorld({ locations: all, places, asOf: await store.asOf() });
+    const containers: Record<string, SnapThing[]> = {};
+    for (const l of all) {
+      places[l.id] = (await store.placesOf(l.id)).filter((p) => !p.deleted);
+      containers[l.id] = await store.containersOf(l.id);
+    }
+    setWorld({ locations: all, places, containers, asOf: await store.asOf() });
   }, [store]);
   useEffect(() => {
     void load();
@@ -298,6 +306,7 @@ export function CaptureScreen({
         placesOf,
         personalLocationId,
         hiddenLocationId,
+        locationId: locationId ?? null,
         into: box,
         placeId: placeId ?? null,
       });
@@ -328,6 +337,7 @@ export function CaptureScreen({
     world,
     into,
     placeId,
+    locationId,
     labelFor,
     personalLocationId,
     hiddenLocationId,
@@ -1284,9 +1294,25 @@ export function CaptureScreen({
               shownLocations(world.locations, hiddenLocationId).includes(l),
           )}
           placesOf={placesOf}
+          containersOf={(id) => world.containers[id] ?? []}
           value={target}
-          onPick={(locationId, pid) => {
-            pick({ locationId, placeId: pid, containerId: null, why: 'chosen' });
+          onPick={(locationId, chosen) => {
+            if ('container' in chosen) {
+              pick({
+                locationId,
+                placeId: null,
+                containerId: chosen.container.id,
+                containerName: chosen.container.name,
+                why: 'chosen',
+              });
+            } else {
+              pick({
+                locationId,
+                placeId: chosen.placeId,
+                containerId: null,
+                why: 'chosen',
+              });
+            }
             setSheet(false);
           }}
           suggest={suggest}

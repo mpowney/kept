@@ -40,3 +40,53 @@ export const selectAll = (order: readonly string[]): RowSelection => ({
   ids: new Set(order),
   anchor: order[0] ?? null,
 });
+
+const KEY = 'kept.list.selection.';
+export type SavedListSelection = {
+  selecting: boolean;
+  ids: string[];
+  anchor: string | null;
+};
+
+export function readListSelection(key: string): RowSelection & { selecting: boolean } {
+  try {
+    const raw = sessionStorage.getItem(KEY + key);
+    const saved: unknown = raw ? JSON.parse(raw) : null;
+    if (!saved || typeof saved !== 'object') return { ...NO_SELECTION, selecting: false };
+    const value = saved as Partial<SavedListSelection>;
+    return {
+      selecting: value.selecting === true,
+      ids: new Set(
+        Array.isArray(value.ids)
+          ? value.ids.filter((id): id is string => typeof id === 'string')
+          : [],
+      ),
+      anchor: typeof value.anchor === 'string' ? value.anchor : null,
+    };
+  } catch {
+    return { ...NO_SELECTION, selecting: false };
+  }
+}
+
+export function writeListSelection(key: string, selecting: boolean, selection: RowSelection) {
+  try {
+    if (!selecting && selection.ids.size === 0) {
+      sessionStorage.removeItem(KEY + key);
+      return;
+    }
+    const saved: SavedListSelection = {
+      selecting,
+      ids: [...selection.ids],
+      anchor: selection.anchor,
+    };
+    sessionStorage.setItem(KEY + key, JSON.stringify(saved));
+  } catch {
+    // Storage blocked: selection still survives while this list stays mounted.
+  }
+}
+
+export function forgetListSelection(key: string) {
+  try {
+    sessionStorage.removeItem(KEY + key);
+  } catch {}
+}

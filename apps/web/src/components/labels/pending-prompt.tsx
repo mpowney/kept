@@ -8,10 +8,14 @@
 import type { SnapThing } from '@kept/shared';
 import { Trans, useLingui } from '@lingui/react/macro';
 import { useQuery } from '@tanstack/react-query';
+import { useState } from 'react';
 import { useAllLocations } from '@/api/queries';
 import { PrinterIcon } from '@/components/icons';
 import { IdChip } from '@/components/id-chip';
-import { LinkButton } from '@/components/page';
+import { LinkButton, useErrorText } from '@/components/page';
+import { Button } from '@/components/ui/button';
+import { useConfirm } from '@/components/ui/confirm';
+import { toast } from '@/components/ui/toast';
 import { useLocationName } from '@/lib/labels';
 import type { Offline } from '@/offline/open';
 import { useOffline, useSyncStatus } from '@/offline/provider';
@@ -28,6 +32,13 @@ export async function forgetPrintPending(offline: Offline | null, thingIds: read
   const next = list.filter((id) => !thingIds.includes(id));
   if (next.length === list.length) return;
   await offline.store.setMeta('printPending', next);
+  await offline.engine.refresh();
+}
+
+/** Clears this phone's reminder without changing whether any item has printed. */
+export async function clearPrintPending(offline: Offline | null) {
+  if (!offline) return;
+  await offline.store.setMeta('printPending', []);
   await offline.engine.refresh();
 }
 
@@ -50,19 +61,54 @@ export function PendingPrompt() {
     enabled: count > 0 && !!offline,
   });
   const rows = things.data ?? [];
-  if (count === 0 || rows.length === 0) return null;
+  const confirm = useConfirm();
+  const errorText = useErrorText();
+  const [clearing, setClearing] = useState(false);
+  if (count === 0) return null;
   const byLocation = new Map<string, SnapThing[]>();
   for (const r of rows) byLocation.set(r.locationId, [...(byLocation.get(r.locationId) ?? []), r]);
-  const n = rows.length;
+  const n = rows.length || count;
   return (
     <section
       aria-labelledby="print-pending"
       className="grid gap-3 rounded-[10px] border border-line bg-surface p-3.5"
     >
-      <h2 id="print-pending" className="m-0 flex items-center gap-2 font-semibold text-[15px]">
-        <PrinterIcon className="size-5 shrink-0 text-ink-2" />
-        <Trans>Print pending labels ({n})</Trans>
-      </h2>
+      <div className="flex items-center justify-between gap-2">
+        <h2 id="print-pending" className="m-0 flex items-center gap-2 font-semibold text-[15px]">
+          <PrinterIcon className="size-5 shrink-0 text-ink-2" />
+          <Trans>Print pending labels ({n})</Trans>
+        </h2>
+        <Button
+          size="small"
+          variant="ghost"
+          isPending={clearing}
+          onPress={() =>
+            void (async () => {
+              const ok = await confirm({
+                title: t`Clear pending labels?`,
+                body: t`This only removes the reminder on this phone. It does not mark labels as printed.`,
+                confirmLabel: t`Clear list`,
+              });
+              if (!ok) return;
+              setClearing(true);
+              try {
+                await clearPrintPending(offline);
+                toast({ title: t`Pending labels cleared`, tone: 'ok' });
+              } catch (e) {
+                toast({
+                  title: t`Couldn't clear the list`,
+                  description: errorText(e),
+                  tone: 'danger',
+                });
+              } finally {
+                setClearing(false);
+              }
+            })()
+          }
+        >
+          <Trans>Clear list</Trans>
+        </Button>
+      </div>
       <p className="m-0 text-small text-ink-2">
         <Trans>
           Things captured on this phone got their IDs when it synced. Print their labels now.

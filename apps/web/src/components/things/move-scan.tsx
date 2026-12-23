@@ -49,6 +49,8 @@ export type ScanPick =
   | { ok: true; locationId: string; target: MoveTarget }
   | { ok: false; why: Why };
 
+export type ScanDescription = { name: string; placeId: string | null };
+
 /** Why an answer that isn't a place or a thing can't be the target. */
 export function whyNotOpen(res: Resolution | null): Why {
   switch (res?.outcome) {
@@ -70,12 +72,14 @@ export function whyNotOpen(res: Resolution | null): Why {
 
 /** What a scanned label is, for the move sheet. */
 type Scanned =
-  | { kind: 'place'; id: string; locationId: string }
+  | { kind: 'place'; id: string; locationId: string; name?: string }
   | {
       kind: 'thing';
       id: string;
       locationId: string;
       isContainer: boolean;
+      name?: string;
+      placeId?: string | null;
       /** The ids it sits inside, outermost first. */
       within: readonly string[];
     }
@@ -92,11 +96,17 @@ export function pickFromScan(
     writable,
     moving,
     here,
-  }: { chosen: string; writable: readonly string[]; moving: string; here?: MoveTarget },
+  }: {
+    chosen: string;
+    writable: readonly string[];
+    moving: string | readonly string[];
+    here?: MoveTarget;
+  },
 ): ScanPick {
   if (!scanned) return { ok: false, why: 'unknown' };
+  const movingIds = new Set(typeof moving === 'string' ? [moving] : moving);
   if (scanned.kind === 'thing') {
-    if (scanned.id === moving || scanned.within.includes(moving))
+    if (movingIds.has(scanned.id) || scanned.within.some((id) => movingIds.has(id)))
       return { ok: false, why: 'itself' };
     if (!scanned.isContainer) return { ok: false, why: 'not-a-holder' };
   }
@@ -126,9 +136,9 @@ export function MoveScan({
 }: {
   chosen: string;
   writable: readonly string[];
-  moving: string;
-  here: MoveTarget;
-  onPick: (locationId: string, target: MoveTarget) => void;
+  moving: string | readonly string[];
+  here?: MoveTarget;
+  onPick: (locationId: string, target: MoveTarget, description?: ScanDescription) => void;
   onClose: () => void;
 }) {
   const { t } = useLingui();
@@ -157,7 +167,11 @@ export function MoveScan({
     const res = await resolveScan(read, { store, online }).catch(() => null);
     if (res?.outcome !== 'open') return whyNotOpen(res);
     const { kind, id, locationId } = res.target;
-    if (kind === 'place') return { kind, id, locationId };
+    if (kind === 'place') {
+      const view = online ? await inventoryApi.place(id).catch(() => null) : null;
+      const snap = store ? (await store.placesOf(locationId)).find((p) => p.id === id) : undefined;
+      return { kind, id, locationId, name: view?.name ?? snap?.name ?? '' };
+    }
     const view = online ? await inventoryApi.thing(id).catch(() => null) : null;
     if (view)
       return {
@@ -165,16 +179,28 @@ export function MoveScan({
         id,
         locationId: view.locationId,
         isContainer: view.isContainer,
+        name: view.name ?? '',
+        placeId: view.placeId,
         within: view.path.map((s) => s.id),
       };
     const snap = store ? await store.thing(id) : undefined;
     if (!snap) return null;
+    const within: string[] = [];
+    let containerId = snap.containerId;
+    const seen = new Set<string>();
+    while (containerId && !seen.has(containerId)) {
+      seen.add(containerId);
+      within.push(containerId);
+      containerId = store ? ((await store.thing(containerId))?.containerId ?? null) : null;
+    }
     return {
       kind,
       id,
       locationId: snap.locationId,
       isContainer: snap.isContainer,
-      within: snap.containerId ? [snap.containerId] : [],
+      name: snap.name ?? '',
+      placeId: snap.placeId,
+      within,
     };
   };
 
@@ -188,8 +214,12 @@ export function MoveScan({
         typeof scanned === 'string'
           ? { ok: false, why: scanned }
           : pickFromScan(scanned, { chosen, writable, moving, here });
-      if (pick.ok) onPick(pick.locationId, pick.target);
-      else setWhy(pick.why);
+      if (pick.ok && scanned && typeof scanned !== 'string') {
+        onPick(pick.locationId, pick.target, {
+          name: scanned.name ?? '',
+          placeId: scanned.kind === 'place' ? scanned.id : (scanned.placeId ?? null),
+        });
+      } else if (!pick.ok) setWhy(pick.why);
     } finally {
       setBusy(false);
     }

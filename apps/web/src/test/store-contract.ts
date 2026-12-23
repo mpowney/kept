@@ -163,6 +163,7 @@ export function storeContract(name: string, makeStore: () => OfflineStore | Prom
       expect(await s.asOf()).toBe('2026-09-27T11:02:00.000Z');
       expect((await s.locations()).map((l) => l.name).sort()).toEqual(['Home', 'بيت العائلة']);
       expect((await s.placesOf(LOC)).map((p) => p.name).sort()).toEqual(['Garage', 'Shelf A']);
+      expect((await s.containersOf(LOC)).map((t) => t.name)).toEqual(['Box 3']);
       expect((await s.contentsOf({ placeId: GARAGE })).map((t) => t.id).sort()).toEqual(
         [DRILL, BOX].sort(),
       );

@@ -128,6 +128,8 @@ export type DefaultInput = {
   into?: SnapThing | null;
   /** A place asked for ("Capture here"). */
   placeId?: string | null;
+  /** A location asked for ("Capture" from its page). */
+  locationId?: string | null;
 };
 
 export function defaultTarget(input: DefaultInput): ChipTarget | null {
@@ -143,6 +145,20 @@ export function defaultTarget(input: DefaultInput): ChipTarget | null {
       containerName: input.into.name,
       why: 'scanned',
     };
+  if (input.locationId && everywhere.has(input.locationId)) {
+    const loc = everywhere.get(input.locationId);
+    if (!loc) return null;
+    const places = input.placesOf(loc.id);
+    const lastPlace = lastPlaceIn(loc.id);
+    const known = lastPlace && places.some((p) => p.id === lastPlace && !p.deleted);
+    const unplaced = places.find((p) => p.isUnplaced)?.id ?? (loc.unplacedPlaceId || null);
+    return {
+      locationId: loc.id,
+      placeId: known ? (lastPlace as string) : unplaced,
+      containerId: null,
+      why: 'chosen',
+    };
+  }
   const asked = input.placeId;
   if (asked) {
     const l = usable.find((x) => input.placesOf(x.id).some((p) => p.id === asked && !p.deleted));

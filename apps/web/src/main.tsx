@@ -39,6 +39,7 @@ const queryClient = createQueryClient();
 const router = createRouter({
   routeTree,
   context: { queryClient },
+  scrollRestoration: true,
   ...(TRY ? { history: createHashHistory() } : { basepath: routerBasepath() }),
 });
 

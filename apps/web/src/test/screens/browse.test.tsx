@@ -57,6 +57,32 @@ function asksAgain(
 }
 
 describe('the location page', () => {
+  it('makes the phone Capture tab use the open location', async () => {
+    await renderApp(`/loc/${IDS.home}`);
+    await findHeading('Home');
+    const main = screen
+      .getAllByRole('navigation', { name: 'Main' })
+      .find((nav) => nav.hasAttribute('data-tab-bar'));
+    if (!main) throw new Error('phone tab bar');
+    const capture = within(main).getByRole('link', { name: 'Capture' });
+    const url = new URL(capture.getAttribute('href') ?? '', 'http://kept.test');
+    expect(url.pathname).toBe('/capture');
+    expect(url.searchParams.get('location')).toBe(IDS.home);
+  });
+
+  it('makes the phone Capture tab use the open container', async () => {
+    await renderApp(`/t/${T.box3}`);
+    await findHeading('Box 3');
+    const main = screen
+      .getAllByRole('navigation', { name: 'Main' })
+      .find((nav) => nav.hasAttribute('data-tab-bar'));
+    if (!main) throw new Error('phone tab bar');
+    const capture = within(main).getByRole('link', { name: 'Capture' });
+    const url = new URL(capture.getAttribute('href') ?? '', 'http://kept.test');
+    expect(url.pathname).toBe('/capture');
+    expect(url.searchParams.get('into')).toBe(T.box3);
+  });
+
   it('shows Add here, the Unplaced card, then places before things with their paths', async () => {
     await renderApp(`/loc/${IDS.home}`);
     await findHeading('Home');
@@ -319,6 +345,20 @@ describe('labels from a location (1.1)', () => {
 });
 
 describe('switching locations (review finding, 2026-10-14)', () => {
+  it('keeps Select mode and checked rows after opening an item and going back', async () => {
+    const { user } = await renderApp(`/loc/${IDS.home}`);
+    await list('Contents of Home');
+    await user.click(screen.getByRole('button', { name: 'Select' }));
+    const phone = screen.getByRole('checkbox', { name: 'Select Galaxy S23' });
+    await user.click(phone);
+    await user.click(screen.getByRole('link', { name: /Galaxy S23/ }));
+    await findHeading('Galaxy S23');
+    await user.click(screen.getByRole('button', { name: 'Back' }));
+    await list('Contents of Home');
+    expect(screen.getByRole('toolbar', { name: 'Selection' })).toBeInTheDocument();
+    expect(screen.getByRole('checkbox', { name: 'Select Galaxy S23' })).toBeChecked();
+  });
+
   it('starts the next location with nothing selected, even one already visited', async () => {
     const { user, router } = await renderApp(`/loc/${IDS.garage}`);
     await list('Contents of Garage');
@@ -601,6 +641,7 @@ describe('select and move', () => {
     await user.click(screen.getByRole('checkbox', { name: 'Select Samsung TV, 55″' }));
     await user.click(screen.getByRole('button', { name: 'Move' }));
     const dialog = await screen.findByRole('dialog', { name: 'Move 2 things to…' });
+    expect(within(dialog).getByRole('button', { name: 'Scan a QR code' })).toBeInTheDocument();
     await user.type(within(dialog).getByRole('searchbox', { name: 'Search places' }), 'shel');
     await user.click(await within(dialog).findByRole('radio', { name: /Shelves/ }));
     await user.click(within(dialog).getByRole('button', { name: /^Move 2 here/ }));
@@ -1119,6 +1160,20 @@ describe('what a row says about a box and a type (#321)', () => {
     const sheet = await screen.findByRole('dialog', { name: 'Display' });
     expect(within(sheet).getByText('Things: sort by')).toBeInTheDocument();
     expect(within(sheet).queryByText('Places keep their own order.')).toBeNull();
+  });
+});
+
+describe('the phone item editor', () => {
+  it('keeps Save fixed above the phone tab bar while the form scrolls', async () => {
+    const { user } = await renderApp(`/t/${T.phone}`);
+    await findHeading('Galaxy S23');
+    await user.click(await screen.findByRole('button', { name: 'Edit' }));
+    const form = await screen.findByRole('form', { name: 'Edit Galaxy S23' });
+    const actions = form.querySelector<HTMLElement>('[data-edit-actions]');
+    expect(actions).toHaveClass('fixed', 'bottom-[calc(3.5rem+env(safe-area-inset-bottom))]');
+    expect(
+      within(actions as HTMLElement).getByRole('button', { name: 'Save' }),
+    ).toBeInTheDocument();
   });
 });
 

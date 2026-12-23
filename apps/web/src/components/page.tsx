@@ -19,6 +19,7 @@ import {
 import { Focusable } from 'react-aria-components';
 import { type ApiError, isApiError } from '@/api/client';
 import { AssistantButton } from '@/assistant/button';
+import { useContextualCaptureSearch } from '@/components/capture/links';
 import {
   AlertIcon,
   CameraIcon,
@@ -36,6 +37,7 @@ import { Tip } from '@/components/ui/tooltip';
 import { isolate } from '@/lib/bidi';
 import { useKeyHints } from '@/lib/key-hints';
 import { initialOf } from '@/lib/labels';
+import { readListReturn } from '@/lib/list-return';
 import { useMediaQuery, WIDE } from '@/lib/media';
 import { expectedOriginOf, sameRouteAt } from '@/lib/origin-mismatch';
 import { cn } from '@/lib/utils';
@@ -140,11 +142,15 @@ export function Page({
   titleInBody?: boolean;
 }) {
   const { t } = useLingui();
+  const router = useRouter();
   const backTarget = typeof back === 'string' ? { to: back } : back;
   const [tabStrips, setTabStrips] = useState(0);
   const [countTabs] = useState(() => (delta: 1 | -1) => setTabStrips((n) => n + delta));
   // The body's copy of the title scrolled away (titleInBody): the top bar shows it again.
   const [titleAway, setTitleAway] = useState(false);
+  const listReturn = readListReturn();
+  const returnToList =
+    listReturn?.target === router.state.location.pathname && router.history.canGoBack();
   return (
     <div className="grid min-w-0 content-start">
       {/* Opaque, in --paper: the same colour as the status bar (index.html's theme-color and the
@@ -154,13 +160,26 @@ export function Page({
           Assistant's panel, with Kept's sidebar open, a thing's name was one letter a line. */}
       <header className="sticky top-0 z-20 flex min-h-14 items-center gap-2 border-b border-line bg-paper px-3 py-2 md:min-h-16 md:flex-wrap md:px-6">
         {backTarget ? (
-          <Link
-            {...(backTarget as LinkProps)}
-            aria-label={t`Back`}
-            className="grid size-11 shrink-0 place-items-center rounded-[10px] text-ink-2 outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-info md:hidden"
-          >
-            <ChevronStartIcon />
-          </Link>
+          returnToList ? (
+            <button
+              type="button"
+              aria-label={t`Back`}
+              onClick={() => {
+                router.history.back();
+              }}
+              className="grid size-11 shrink-0 place-items-center rounded-[10px] text-ink-2 outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-info md:hidden"
+            >
+              <ChevronStartIcon />
+            </button>
+          ) : (
+            <Link
+              {...(backTarget as LinkProps)}
+              aria-label={t`Back`}
+              className="grid size-11 shrink-0 place-items-center rounded-[10px] text-ink-2 outline-none hover:bg-sunken focus-visible:outline-2 focus-visible:outline-info md:hidden"
+            >
+              <ChevronStartIcon />
+            </Link>
+          )
         ) : null}
         <div className={cn('grid min-w-0 flex-1 gap-0.5 md:basis-auto', !backTarget && 'ps-1')}>
           {eyebrow ? <div className="hidden text-small text-ink-3 md:block">{eyebrow}</div> : null}
@@ -231,6 +250,7 @@ function DesktopTopbarTools() {
   const desktop = useMediaQuery(WIDE);
   const roomy = useMediaQuery(WIDE_TOPBAR);
   const compact = desktop && !roomy;
+  const capture = useContextualCaptureSearch();
   return (
     <div className="hidden items-center gap-2 md:flex">
       <button
@@ -253,7 +273,11 @@ function DesktopTopbarTools() {
         ) : null}
       </button>
       <NotificationBell className="hidden lg:grid" />
-      <Link to="/capture" className={cn(buttonClass('primary'), 'hidden lg:inline-flex')}>
+      <Link
+        to="/capture"
+        search={capture}
+        className={cn(buttonClass('primary'), 'hidden lg:inline-flex')}
+      >
         <CameraIcon className="size-[18px]" />
         <Trans>Capture</Trans>
       </Link>
@@ -276,6 +300,7 @@ function DesktopTopbarTools() {
             <Focusable>
               <Link
                 to="/capture"
+                search={capture}
                 aria-label={t`Capture`}
                 className={cn(buttonClass('primary', 'icon'), 'size-10 rounded-lg [&_svg]:size-5')}
               >
